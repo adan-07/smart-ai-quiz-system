@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart AI Quiz System</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-card">
+
+    <!-- STEP 1: Configuration Screen -->
+    <div id="config-screen">
+      <div class="header">
+        <span class="badge">⚡ Groq AI Engine</span>
+        <h1>Smart AI Quiz System</h1>
+        <p>Dynamic Glassmorphic Quiz Interface</p>
+      </div>
+
+      <form id="quiz-form" class="form-grid" onsubmit="handleFormSubmit(event)">
+        <div class="input-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" placeholder="e.g. Computer Science" required>
+        </div>
+
+        <div class="input-group">
+          <label for="topic">Topic</label>
+          <input type="text" id="topic" placeholder="e.g. Web Development" required>
+        </div>
+
+        <div class="input-group">
+          <label for="difficulty">Difficulty</label>
+          <select id="difficulty">
+            <option value="Easy">Easy</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Hard">Hard</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="num-questions">Questions Count</label>
+          <input type="number" id="num-questions" min="1" max="30" value="5" required>
+        </div>
+
+        <div class="full-width">
+          <button type="submit" class="btn-glass">Generate Quiz</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- STEP 2: Loading Indicator -->
+    <div id="loading-screen" class="loader-container hidden">
+      <div class="loader-spinner"></div>
+      <h2>Consulting AI Engine...</h2>
+      <p style="color: var(--text-muted); margin-top: 8px;">Generating dynamic questions via Llama 3.1 model.</p>
+    </div>
+
+    <!-- STEP 3: Quiz Screen -->
+    <div id="quiz-screen" class="hidden">
+      <div class="quiz-header">
+        <span class="badge">Quiz active</span>
+        <span class="progress-pill" id="progress-text">Question 1 of 5</span>
+      </div>
+      <h2 class="question-title" id="question-text">Question loading...</h2>
+      <div class="options-grid" id="options-container"></div>
+    </div>
+
+    <!-- STEP 4: Results Screen -->
+    <div id="result-screen" class="hidden">
+      <div class="header">
+        <h1>Quiz Performance</h1>
+        <p>Review your answers below</p>
+      </div>
+
+      <div class="score-banner">
+        <span style="color: var(--text-muted); font-size: 0.85rem; font-weight: 600;">FINAL SCORE</span>
+        <div class="score-number" id="score-text">0 / 0</div>
+      </div>
+
+      <div class="review-list" id="review-container"></div>
+
+      <button class="btn-glass" onclick="resetQuiz()">Create Another Quiz</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
